@@ -20,34 +20,35 @@
         </defs>
         <!-- workloads queue -->
         <g class="diagram-queue">
-          <rect x="18" y="34" width="86" height="30" rx="8"/><text x="61" y="53">AI job</text>
-          <rect x="18" y="74" width="86" height="30" rx="8"/><text x="61" y="93">HPC job</text>
-          <rect x="18" y="114" width="86" height="30" rx="8"/><text x="61" y="133">sandbox</text>
+          <g class="diagram-queue-item diagram-queue-item-1"><rect x="18" y="34" width="86" height="30" rx="8"/><text x="61" y="53">AI job</text></g>
+          <g class="diagram-queue-item diagram-queue-item-2"><rect x="18" y="74" width="86" height="30" rx="8"/><text x="61" y="93">HPC job</text></g>
+          <g class="diagram-queue-item diagram-queue-item-3"><rect x="18" y="114" width="86" height="30" rx="8"/><text x="61" y="133">sandbox</text></g>
         </g>
-        <path class="diagram-link" d="M108 89 H150" marker-end="url(#arrow)"/>
+        <path class="diagram-link" d="M108 89 H150" marker-end="url(#arrow)"/><path class="diagram-flow" d="M108 89 H150"/>
         <!-- scheduler -->
         <g class="diagram-scheduler">
-          <circle cx="196" cy="89" r="40"/>
+          <circle cx="196" cy="89" r="40" class="diagram-scheduler-glow"/>
+          <circle cx="196" cy="89" r="40" class="diagram-scheduler-core"/>
           <circle cx="196" cy="89" r="27" class="diagram-scheduler-ring"/>
           <text x="196" y="85">sched</text>
           <text x="196" y="101" class="diagram-small">uler</text>
         </g>
-        <path class="diagram-link" d="M240 70 C 275 55, 285 48, 312 44" marker-end="url(#arrow)"/>
-        <path class="diagram-link" d="M238 96 C 272 100, 286 104, 312 108" marker-end="url(#arrow)"/>
-        <path class="diagram-link" d="M226 122 C 258 150, 282 162, 312 170" marker-end="url(#arrow)"/>
+        <path class="diagram-link" d="M240 70 C 275 55, 285 48, 312 44" marker-end="url(#arrow)"/><path class="diagram-flow diagram-flow-2" d="M240 70 C 275 55, 285 48, 312 44"/>
+        <path class="diagram-link" d="M238 96 C 272 100, 286 104, 312 108" marker-end="url(#arrow)"/><path class="diagram-flow diagram-flow-3" d="M238 96 C 272 100, 286 104, 312 108"/>
+        <path class="diagram-link" d="M226 122 C 258 150, 282 162, 312 170" marker-end="url(#arrow)"/><path class="diagram-flow diagram-flow-4" d="M226 122 C 258 150, 282 162, 312 170"/>
         <!-- nodes -->
         <g class="diagram-nodes">
-          <g><rect x="316" y="22" width="86" height="44" rx="9"/><circle cx="334" cy="44" r="5" class="diagram-dot diagram-dot-on"/><rect x="348" y="36" width="40" height="6" rx="3" class="diagram-bar"/><rect x="348" y="48" width="28" height="6" rx="3" class="diagram-bar diagram-bar-dim"/></g>
-          <g><rect x="316" y="86" width="86" height="44" rx="9"/><circle cx="334" cy="108" r="5" class="diagram-dot diagram-dot-on"/><rect x="348" y="100" width="34" height="6" rx="3" class="diagram-bar"/><rect x="348" y="112" width="42" height="6" rx="3" class="diagram-bar diagram-bar-dim"/></g>
-          <g><rect x="316" y="150" width="86" height="44" rx="9"/><circle cx="334" cy="172" r="5" class="diagram-dot"/><rect x="348" y="164" width="44" height="6" rx="3" class="diagram-bar"/><rect x="348" y="176" width="24" height="6" rx="3" class="diagram-bar diagram-bar-dim"/></g>
+          <g class="diagram-node diagram-node-1"><rect x="316" y="22" width="86" height="44" rx="9"/><circle cx="334" cy="44" r="5" class="diagram-dot diagram-dot-on"/><rect x="348" y="36" width="40" height="6" rx="3" class="diagram-bar"/><rect x="348" y="48" width="28" height="6" rx="3" class="diagram-bar diagram-bar-dim"/></g>
+          <g class="diagram-node diagram-node-2"><rect x="316" y="86" width="86" height="44" rx="9"/><circle cx="334" cy="108" r="5" class="diagram-dot diagram-dot-on"/><rect x="348" y="100" width="34" height="6" rx="3" class="diagram-bar"/><rect x="348" y="112" width="42" height="6" rx="3" class="diagram-bar diagram-bar-dim"/></g>
+          <g class="diagram-node diagram-node-3"><rect x="316" y="150" width="86" height="44" rx="9"/><circle cx="334" cy="172" r="5" class="diagram-dot"/><rect x="348" y="164" width="44" height="6" rx="3" class="diagram-bar"/><rect x="348" y="176" width="24" height="6" rx="3" class="diagram-bar diagram-bar-dim"/></g>
         </g>
         <text x="359" y="216" class="diagram-caption">bare-metal nodes</text>
         <!-- observability strip -->
         <g class="diagram-observe">
           <rect x="18" y="238" width="384" height="72" rx="12"/>
           <text x="38" y="264" class="diagram-observe-title">observability</text>
-          <polyline points="38,292 78,284 118,290 158,272 198,280 238,262 278,274 318,258 358,268 386,260"/>
-        </g>
+          <polyline class="diagram-sparkline" points="38,292 78,284 118,290 158,272 198,280 238,262 278,274 318,258 358,268 386,260"/>
+        <circle class="diagram-spark-dot" cx="386" cy="260" r="4"/></g>
         <path class="diagram-link diagram-link-dim" d="M196 132 V232" marker-end="url(#arrow)"/>
         <path class="diagram-link diagram-link-dim" d="M359 220 V232" marker-end="url(#arrow)"/>
       </svg>

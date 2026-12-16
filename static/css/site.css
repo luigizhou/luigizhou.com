@@ -204,3 +204,42 @@ html[data-theme="dark"]{--shadow:0 1px 2px rgb(0 0 0/.35),0 14px 34px -18px rgb(
   .button,.post-card,.info-card{transition:none}
   .button:hover,.post-card:hover,.info-card:hover{transform:none}
 }
+
+/* --- Animated hero diagram (prototype feel) --- */
+.cluster-diagram{animation:diagram-enter .8s ease-out both}
+@keyframes diagram-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* flowing packets along connector lines */
+.diagram-flow{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:2 14;opacity:.9;animation:diagram-flow 1.1s linear infinite}
+.diagram-flow-2{animation-delay:.25s}.diagram-flow-3{animation-delay:.5s}.diagram-flow-4{animation-delay:.75s}
+@keyframes diagram-flow{to{stroke-dashoffset:-16}}
+.diagram-link-dim{animation:diagram-flow-dim 1.6s linear infinite}
+@keyframes diagram-flow-dim{to{stroke-dashoffset:-8}}
+/* floating workload queue cards */
+.diagram-queue-item{animation:diagram-float 3.6s ease-in-out infinite}
+.diagram-queue-item-2{animation-delay:.6s}.diagram-queue-item-3{animation-delay:1.2s}
+@keyframes diagram-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+/* scheduler glow + rotating dashed ring */
+.diagram-scheduler-glow{fill:var(--accent);opacity:.35;transform-box:fill-box;transform-origin:center;animation:diagram-glow 2.6s ease-in-out infinite}
+@keyframes diagram-glow{0%,100%{transform:scale(1);opacity:.35}50%{transform:scale(1.22);opacity:.12}}
+.diagram-scheduler-ring{transform-box:fill-box;transform-origin:center;animation:diagram-spin 14s linear infinite}
+@keyframes diagram-spin{to{transform:rotate(360deg)}}
+/* pulsing node indicators + shimmering load bars */
+.diagram-dot{transform-box:fill-box;transform-origin:center;animation:diagram-pulse 2.2s ease-in-out infinite}
+.diagram-node-2 .diagram-dot{animation-delay:.7s}.diagram-node-3 .diagram-dot{animation-delay:1.4s}
+@keyframes diagram-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.55);opacity:.55}}
+.diagram-bar{transform-box:fill-box;transform-origin:left center;animation:diagram-bar 3.2s ease-in-out infinite}
+.diagram-node-2 .diagram-bar{animation-delay:.8s}.diagram-node-3 .diagram-bar{animation-delay:1.6s}
+@keyframes diagram-bar{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.72)}}
+.diagram-node{animation:diagram-float 4.4s ease-in-out infinite}
+.diagram-node-2{animation-delay:.9s}.diagram-node-3{animation-delay:1.8s}
+/* observability sparkline draws itself, endpoint dot pulses */
+.diagram-sparkline{stroke-dasharray:420;stroke-dashoffset:420;animation:diagram-draw 4.5s ease-in-out infinite}
+@keyframes diagram-draw{0%{stroke-dashoffset:420}55%{stroke-dashoffset:0}85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:.25}}
+.diagram-spark-dot{fill:var(--accent);transform-box:fill-box;transform-origin:center;animation:diagram-pulse 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){
+  .cluster-diagram,.diagram-flow,.diagram-link-dim,.diagram-queue-item,.diagram-node,
+  .diagram-scheduler-glow,.diagram-scheduler-ring,.diagram-dot,.diagram-bar,
+  .diagram-sparkline,.diagram-spark-dot{animation:none}
+  .diagram-sparkline{stroke-dasharray:none;stroke-dashoffset:0}
+  .diagram-scheduler-glow{opacity:.18}
+}
