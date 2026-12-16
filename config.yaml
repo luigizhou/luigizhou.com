@@ -45,8 +45,6 @@ params:
     - name: rss
       url: /index.xml
 
-  assets:
-    favicon: /images/avatar.jpg
 
 taxonomies:
   category: categories
