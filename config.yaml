@@ -1,7 +1,6 @@
 baseurl: 'https://www.luigizhou.com'
 title: Luigi Zhou
-theme: PaperMod
-languageCode: en-us
+languageCode: en-gb
 hasCJKLanguage: true
 enableRobotsTXT: true
 pagination:
@@ -19,29 +18,16 @@ markup:
 params:
   env: production
   author: Luigi Zhou
-  description: HPC Engineer writing about Kubernetes, Linux, Observability and high-performance computing.
-  keywords: [hpc, kubernetes, high performance computing, observability, linux, platform engineering]
+  description: Luigi Zhou — Member of Technical Staff at Microsoft AI, writing about scheduling, AI sandboxing, Kubernetes, HPC, Linux and observability.
+  keywords: [kubernetes, scheduling, ai infrastructure, sandboxing, hpc, high performance computing, observability, linux, platform engineering, cilium, ebpf]
 
-  defaultTheme: auto
-  ShowReadingTime: true
-  ShowShareButtons: false
-  ShowPostNavLinks: true
-  ShowBreadCrumbs: true
-  ShowCodeCopyButtons: true
-  ShowRssButtonInSectionTermList: true
-  ShowToc: true
-  TocOpen: false
-  disableScrollToTop: false
 
-  homeInfoParams:
-    Title: "Hi, I'm Luigi"
-    Content: >
-      HPC Engineer with extensive Kubernetes experience, working with Linux, Observability and high-performance computing.
-      Find me on [LinkedIn](https://www.linkedin.com/in/luigizhou/).
 
   socialIcons:
     - name: linkedin
       url: https://www.linkedin.com/in/luigizhou/
+    - name: github
+      url: https://github.com/luigizhou
     - name: rss
       url: /index.xml
 
@@ -52,19 +38,19 @@ taxonomies:
 
 menu:
   main:
-    - identifier: categories
-      name: Categories
-      url: /categories/
+    - identifier: writing
+      name: Writing
+      url: /#writing
       weight: 10
-    - identifier: tags
-      name: Tags
-      url: /tags/
+    - identifier: work
+      name: Work
+      url: /#work
       weight: 20
+    - identifier: leadership
+      name: Leadership
+      url: /#leadership
+      weight: 30
     - identifier: about
       name: About
       url: /about/
-      weight: 30
-    - identifier: archives
-      name: Archives
-      url: /archives/
       weight: 40

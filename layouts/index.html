@@ -1,0 +1,127 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" }}
+<section class="hero wrap">
+  <p class="eyebrow">Luigi Zhou · Member of Technical Staff, Microsoft AI</p>
+  <h1>Notes on the infrastructure behind ML and HPC at serious scale</h1>
+  <p class="lede">I work on scheduling and sandboxing for AI workloads, building on years of Kubernetes, Linux, observability and high-performance computing. This is where I write down what I learn — and, if you’re curious, a little about the person behind it.</p>
+  <div class="hero-actions">
+    <a class="button" href="#writing">Start reading</a>
+    <a class="button button-ghost" href="#work">What I work on</a>
+  </div>
+  <dl class="proof-strip" aria-label="Selected experience">
+    <div><dt>10,000+</dt><dd>nodes in the ML environment from my CiliumCon talk</dd></div>
+    <div><dt>1,000</dt><dd>nodes per on-prem bare-metal cluster</dd></div>
+    <div><dt>2018</dt><dd>working with Kubernetes since</dd></div>
+    <div><dt>CKA</dt><dd>Certified Kubernetes Administrator</dd></div>
+  </dl>
+</section>
+
+<section id="writing" class="section wrap" aria-labelledby="writing-heading">
+  <div class="section-head">
+    <p class="section-number" aria-hidden="true">01</p>
+    <div>
+      <h2 id="writing-heading">Writing &amp; speaking</h2>
+      <p>Technical insight first: the problems, trade-offs and lessons from running platforms other people build on.</p>
+    </div>
+  </div>
+  <ul class="theme-tags" aria-label="Writing themes">
+    <li>Scheduling</li><li>AI sandboxing</li><li>Kubernetes networking</li>
+    <li>HPC / Linux</li><li>Observability</li><li>AI-assisted engineering</li>
+  </ul>
+
+  <article class="featured-card">
+    <p class="card-meta">Talk · CiliumCon Europe 2025, London</p>
+    <h3><a href="https://colocatedeventseu2025.sched.com/event/1u5f8/high-scale-networking-for-ml-workloads-with-cilium-luigi-zhou-g-research">High-Scale Networking for ML Workloads with Cilium</a></h3>
+    <p>How we used Cilium’s eBPF dataplane, network policy and host firewall to network an ML environment of more than 10,000 nodes, across on-prem bare-metal clusters scaling to 1,000 nodes each.</p>
+    <p class="card-links">
+      <a href="https://colocatedeventseu2025.sched.com/event/1u5f8/high-scale-networking-for-ml-workloads-with-cilium-luigi-zhou-g-research">Talk details</a>
+      <a href="https://static.sched.com/hosted_files/colocatedeventseu2025/4d/High-Scale%20Networking%20for%20ML%20Workloads%20with%20Cilium.pdf">Slides (PDF)</a>
+    </p>
+  </article>
+
+  <div class="post-list">
+    {{ range $posts.ByDate.Reverse }}
+    <article class="post-card">
+      <p class="card-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time> · {{ .ReadingTime }} min read</p>
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <p>{{ .Description | default (.Summary | plainify | truncate 220) }}</p>
+      {{ with .Params.tags }}<ul class="tag-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+    </article>
+    {{ end }}
+  </div>
+  <p class="section-more"><a href="{{ "archives/" | relURL }}">Browse the archive →</a> · <a href="{{ "index.xml" | relURL }}">Subscribe via RSS</a></p>
+</section>
+
+<section id="work" class="section wrap" aria-labelledby="work-heading">
+  <div class="section-head">
+    <p class="section-number" aria-hidden="true">02</p>
+    <div>
+      <h2 id="work-heading">What I work on</h2>
+      <p>Principal-level platform work: hard distributed-systems problems, operated reliably, explained clearly.</p>
+    </div>
+  </div>
+  <div class="card-grid">
+    <article class="info-card">
+      <h3>Scheduling for AI workloads</h3>
+      <p>As a Member of Technical Staff on Microsoft AI’s Scheduling team, I work on the systems that decide where AI workloads run — and how they share finite, expensive capacity fairly and efficiently.</p>
+    </article>
+    <article class="info-card">
+      <h3>Sandboxing AI use cases</h3>
+      <p>Experience building sandboxed environments for AI workloads: isolating untrusted or experimental work without giving up the performance and observability production systems need.</p>
+    </article>
+    <article class="info-card">
+      <h3>Kubernetes networking at scale</h3>
+      <p>Previously a Senior Kubernetes Engineer at G-Research, where I worked on Cilium and eBPF networking for ML infrastructure spanning more than 10,000 nodes.</p>
+    </article>
+    <article class="info-card">
+      <h3>AI-assisted engineering</h3>
+      <p>I’m pioneering and exploring new ways of using AI to optimise engineering work and make engineers more productive — treating it as a systems problem, not just a tooling one.</p>
+    </article>
+  </div>
+</section>
+
+<section id="leadership" class="section wrap" aria-labelledby="leadership-heading">
+  <div class="section-head">
+    <p class="section-number" aria-hidden="true">03</p>
+    <div>
+      <h2 id="leadership-heading">How I lead</h2>
+      <p>Technical leadership as a multiplier: clearer decisions, calmer incidents, stronger engineers.</p>
+    </div>
+  </div>
+  <div class="card-grid card-grid-3">
+    <article class="info-card">
+      <h3>Mentoring</h3>
+      <p>Helping engineers grow through pairing, design reviews and honest feedback — especially around Kubernetes, Linux and platform thinking.</p>
+    </article>
+    <article class="info-card">
+      <h3>Incident commanding</h3>
+      <p>Leading response when production breaks: clear roles, steady communication, and follow-through on the fixes that stop it happening again.</p>
+    </article>
+    <article class="info-card">
+      <h3>Cross-team delivery</h3>
+      <p>Driving initiatives that span multiple teams, aligning technical direction and trade-offs so features actually ship end to end.</p>
+    </article>
+  </div>
+</section>
+
+<section id="about" class="section wrap about-teaser" aria-labelledby="about-heading">
+  <div class="section-head">
+    <p class="section-number" aria-hidden="true">04</p>
+    <div>
+      <h2 id="about-heading">About me — for the curious</h2>
+    </div>
+  </div>
+  <div class="about-grid">
+    <img src="{{ "images/avatar.jpg" | relURL }}" alt="Portrait of Luigi Zhou" width="320" height="320" loading="lazy">
+    <div>
+      <p>I’m Luigi, based in London. I’ve worked with Kubernetes since 2018, across HPC, Linux and observability, and I write Go and Python whenever I get the chance.</p>
+      <p>Outside work I’m studying Mathematics and Statistics with the Open University, and I keep active with cycling, running and the gym. The rest of the time it’s film, videogames and family.</p>
+      <p class="card-links">
+        <a href="{{ "about/" | relURL }}">More about me</a>
+        <a href="https://www.linkedin.com/in/luigizhou/">LinkedIn</a>
+        <a href="https://github.com/luigizhou">GitHub</a>
+      </p>
+    </div>
+  </div>
+</section>
+{{ end }}

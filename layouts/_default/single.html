@@ -1,0 +1,26 @@
+{{ define "main" }}
+<article class="wrap prose-page">
+  <header class="page-head">
+    {{ if eq .Section "posts" }}<p class="eyebrow"><a href="{{ "/#writing" | relURL }}">Writing</a></p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    {{ if eq .Section "posts" }}
+    <p class="card-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+      · {{ .ReadingTime }} min read
+      {{ with .Params.categories }} · {{ delimit . ", " }}{{ end }}
+    </p>
+    {{ end }}
+  </header>
+  {{ if and (eq .Section "posts") .TableOfContents }}
+  <details class="toc"><summary>Contents</summary>{{ .TableOfContents }}</details>
+  {{ end }}
+  <div class="prose">{{ .Content }}</div>
+  {{ if eq .Section "posts" }}
+  <nav class="post-nav" aria-label="More writing">
+    {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+    {{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+  </nav>
+  {{ end }}
+</article>
+{{ end }}
