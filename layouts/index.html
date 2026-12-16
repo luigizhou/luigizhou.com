@@ -1,199 +1,278 @@
 {{ define "main" }}
-{{- $posts := where site.RegularPages "Section" "posts" }}
-<section class="hero wrap">
-  <div class="hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow">Luigi Zhou · Member of Technical Staff, Microsoft AI</p>
-      <h1>Notes on the infrastructure behind ML and HPC at <em>serious scale</em></h1>
-      <p class="lede">I work on scheduling and sandboxing for AI workloads, building on years of Kubernetes, Linux, observability and high-performance computing. This is where I write down what I learn — and, if you’re curious, a little about the person behind it.</p>
-      <div class="hero-actions">
-        <a class="button" href="#writing">Start reading</a>
-        <a class="button button-ghost" href="#work">What I work on</a>
+<div class="wrap" id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="role">Member of Technical Staff, Scheduling · Microsoft AI</p>
+        <h1>Notes on the infrastructure behind ML and HPC at <em>serious scale</em>.</h1>
+        <p class="lede">I’m Luigi Zhou. This is where I share what I’m learning about the
+          systems other engineers build on — <strong>Kubernetes, scheduling, sandboxing
+          for AI workloads, Linux and observability</strong> — from environments where
+          performance, security and fairness between workloads are not optional extras.
+          Start with the ideas; if you’re curious who’s behind them, that’s here too.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#writing">Start reading ↓</a>
+          <a class="btn" href="#work">What I work on</a>
+          <a class="btn" href="https://github.com/luigizhou">GitHub</a>
+        </div>
+        <p class="hero-meta">Member of Technical Staff, Scheduling · <b>Microsoft AI</b> · Previously Senior Kubernetes Engineer, <b>G-Research</b> · CKA · London</p>
+      </div>
+      <figure class="diagram" style="margin:0" aria-label="Diagram of a bare-metal Kubernetes cluster with an eBPF dataplane">
+        <svg viewBox="0 0 460 320" width="100%" role="img" aria-labelledby="dgTitle">
+          <title id="dgTitle">Stylised cluster: control plane above three racks of bare-metal nodes, connected by an eBPF dataplane</title>
+          <defs>
+            <linearGradient id="wire" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#7d97ff"/><stop offset="1" stop-color="#2b3c5c"/>
+            </linearGradient>
+          </defs>
+          <!-- control plane -->
+          <rect x="150" y="14" width="160" height="42" rx="9" fill="#16202f" stroke="#3a4a61"/>
+          <text x="230" y="33" text-anchor="middle" fill="#dbe6f5" font-family="IBM Plex Mono,monospace" font-size="12">control plane</text>
+          <text x="230" y="49" text-anchor="middle" fill="#8fa3bf" font-family="IBM Plex Mono,monospace" font-size="10">api · scheduler · etcd</text>
+          <!-- wires -->
+          <path d="M230 56 L80 108 M230 56 L230 108 M230 56 L380 108" stroke="url(#wire)" stroke-width="1.6" fill="none"/>
+          <circle class="packet" r="3.5" fill="#ff8a5c"><animateMotion dur="5s" repeatCount="indefinite" path="M230 56 L80 108"/></circle>
+          <circle class="packet p2" r="3.5" fill="#3ecf9f"><animateMotion dur="5s" begin="-1.7s" repeatCount="indefinite" path="M230 56 L230 108"/></circle>
+          <circle class="packet p3" r="3.5" fill="#7d97ff"><animateMotion dur="5s" begin="-3.4s" repeatCount="indefinite" path="M230 56 L380 108"/></circle>
+          <!-- racks -->
+          <g font-family="IBM Plex Mono,monospace">
+            <g>
+              <rect x="18" y="108" width="124" height="150" rx="10" fill="#111927" stroke="#2b3c5c"/>
+              <text x="80" y="130" text-anchor="middle" fill="#8fa3bf" font-size="10">rack · az-a</text>
+              <g fill="#1d2c44" stroke="#33507e">
+                <rect x="32" y="142" width="96" height="20" rx="4"/><rect x="32" y="170" width="96" height="20" rx="4"/>
+                <rect x="32" y="198" width="96" height="20" rx="4"/><rect x="32" y="226" width="96" height="20" rx="4"/>
+              </g>
+              <g fill="#3ecf9f"><circle cx="42" cy="152" r="3"/><circle cx="42" cy="180" r="3"/><circle cx="42" cy="208" r="3"/><circle cx="42" cy="236" r="3"/></g>
+            </g>
+            <g>
+              <rect x="168" y="108" width="124" height="150" rx="10" fill="#111927" stroke="#2b3c5c"/>
+              <text x="230" y="130" text-anchor="middle" fill="#8fa3bf" font-size="10">rack · az-b</text>
+              <g fill="#1d2c44" stroke="#33507e">
+                <rect x="182" y="142" width="96" height="20" rx="4"/><rect x="182" y="170" width="96" height="20" rx="4"/>
+                <rect x="182" y="198" width="96" height="20" rx="4"/><rect x="182" y="226" width="96" height="20" rx="4"/>
+              </g>
+              <g fill="#3ecf9f"><circle cx="192" cy="152" r="3"/><circle cx="192" cy="180" r="3"/><circle cx="192" cy="236" r="3"/></g>
+              <circle cx="192" cy="208" r="3" fill="#ff8a5c"/>
+            </g>
+            <g>
+              <rect x="318" y="108" width="124" height="150" rx="10" fill="#111927" stroke="#2b3c5c"/>
+              <text x="380" y="130" text-anchor="middle" fill="#8fa3bf" font-size="10">rack · az-c</text>
+              <g fill="#1d2c44" stroke="#33507e">
+                <rect x="332" y="142" width="96" height="20" rx="4"/><rect x="332" y="170" width="96" height="20" rx="4"/>
+                <rect x="332" y="198" width="96" height="20" rx="4"/><rect x="332" y="226" width="96" height="20" rx="4"/>
+              </g>
+              <g fill="#3ecf9f"><circle cx="342" cy="152" r="3"/><circle cx="342" cy="180" r="3"/><circle cx="342" cy="208" r="3"/><circle cx="342" cy="236" r="3"/></g>
+            </g>
+          </g>
+          <!-- dataplane -->
+          <rect x="18" y="274" width="424" height="34" rx="9" fill="#0e2419" stroke="#1e5c44"/>
+          <text x="230" y="296" text-anchor="middle" fill="#7fe3bb" font-family="IBM Plex Mono,monospace" font-size="12">eBPF dataplane · Cilium · policy · host firewall</text>
+        </svg>
+        <figcaption><span><b>fig. 1</b> — the kind of system I run</span><span>bare metal · on-prem · air-gapped</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="proof" aria-label="Proof points">
+      <div class="proof-grid">
+        <div class="stat"><div class="num">10,000<span>+</span></div><p>nodes in the ML environment I helped operate at G-Research</p></div>
+        <div class="stat"><div class="num">1,000</div><p>bare-metal nodes per cluster, networked with Cilium &amp; eBPF</p></div>
+        <div class="stat"><div class="num">2018<span>→</span></div><p>working with Kubernetes — from Helm v2’s Tiller era to today</p></div>
+        <div class="stat"><div class="num">10<span>+</span> yrs</div><p>in the industry, across HPC, platform and observability</p></div>
       </div>
     </div>
-    <figure class="cluster-diagram" role="img" aria-label="Diagram of a scheduler placing AI and HPC workloads onto a cluster of bare-metal nodes">
-      <svg viewBox="0 0 420 340" aria-hidden="true" focusable="false">
-        <defs>
-          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M0 0L10 5L0 10z" class="diagram-arrowhead"/>
-          </marker>
-        </defs>
-        <!-- workloads queue -->
-        <g class="diagram-queue">
-          <g class="diagram-queue-item diagram-queue-item-1"><rect x="18" y="34" width="86" height="30" rx="8"/><text x="61" y="53">AI job</text></g>
-          <g class="diagram-queue-item diagram-queue-item-2"><rect x="18" y="74" width="86" height="30" rx="8"/><text x="61" y="93">HPC job</text></g>
-          <g class="diagram-queue-item diagram-queue-item-3"><rect x="18" y="114" width="86" height="30" rx="8"/><text x="61" y="133">sandbox</text></g>
-        </g>
-        <path class="diagram-link" d="M108 89 H150" marker-end="url(#arrow)"/><path class="diagram-flow" d="M108 89 H150"/>
-        <!-- scheduler -->
-        <g class="diagram-scheduler">
-          <circle cx="196" cy="89" r="40" class="diagram-scheduler-glow"/>
-          <circle cx="196" cy="89" r="40" class="diagram-scheduler-core"/>
-          <circle cx="196" cy="89" r="27" class="diagram-scheduler-ring"/>
-          <text x="196" y="85">sched</text>
-          <text x="196" y="101" class="diagram-small">uler</text>
-        </g>
-        <path class="diagram-link" d="M240 70 C 275 55, 285 48, 312 44" marker-end="url(#arrow)"/><path class="diagram-flow diagram-flow-2" d="M240 70 C 275 55, 285 48, 312 44"/>
-        <path class="diagram-link" d="M238 96 C 272 100, 286 104, 312 108" marker-end="url(#arrow)"/><path class="diagram-flow diagram-flow-3" d="M238 96 C 272 100, 286 104, 312 108"/>
-        <path class="diagram-link" d="M226 122 C 258 150, 282 162, 312 170" marker-end="url(#arrow)"/><path class="diagram-flow diagram-flow-4" d="M226 122 C 258 150, 282 162, 312 170"/>
-        <!-- nodes -->
-        <g class="diagram-nodes">
-          <g class="diagram-node diagram-node-1"><rect x="316" y="22" width="86" height="44" rx="9"/><circle cx="334" cy="44" r="5" class="diagram-dot diagram-dot-on"/><rect x="348" y="36" width="40" height="6" rx="3" class="diagram-bar"/><rect x="348" y="48" width="28" height="6" rx="3" class="diagram-bar diagram-bar-dim"/></g>
-          <g class="diagram-node diagram-node-2"><rect x="316" y="86" width="86" height="44" rx="9"/><circle cx="334" cy="108" r="5" class="diagram-dot diagram-dot-on"/><rect x="348" y="100" width="34" height="6" rx="3" class="diagram-bar"/><rect x="348" y="112" width="42" height="6" rx="3" class="diagram-bar diagram-bar-dim"/></g>
-          <g class="diagram-node diagram-node-3"><rect x="316" y="150" width="86" height="44" rx="9"/><circle cx="334" cy="172" r="5" class="diagram-dot"/><rect x="348" y="164" width="44" height="6" rx="3" class="diagram-bar"/><rect x="348" y="176" width="24" height="6" rx="3" class="diagram-bar diagram-bar-dim"/></g>
-        </g>
-        <text x="359" y="216" class="diagram-caption">bare-metal nodes</text>
-        <!-- observability strip -->
-        <g class="diagram-observe">
-          <rect x="18" y="238" width="384" height="72" rx="12"/>
-          <text x="38" y="264" class="diagram-observe-title">observability</text>
-          <polyline class="diagram-sparkline" points="38,292 78,284 118,290 158,272 198,280 238,262 278,274 318,258 358,268 386,260"/>
-        <circle class="diagram-spark-dot" cx="386" cy="260" r="4"/></g>
-        <path class="diagram-link diagram-link-dim" d="M196 132 V232" marker-end="url(#arrow)"/>
-        <path class="diagram-link diagram-link-dim" d="M359 220 V232" marker-end="url(#arrow)"/>
-      </svg>
-      <figcaption>Scheduling, sandboxing and observability for AI &amp; HPC workloads.</figcaption>
-    </figure>
   </div>
-  <dl class="proof-strip" aria-label="Selected experience">
-    <div><dt>10,000+</dt><dd>nodes in the ML environment from my CiliumCon talk</dd></div>
-    <div><dt>1,000</dt><dd>nodes per on-prem bare-metal cluster</dd></div>
-    <div><dt>2018</dt><dd>working with Kubernetes since</dd></div>
-    <div><dt>CKA</dt><dd>Certified Kubernetes Administrator</dd></div>
-  </dl>
-</section>
 
-<section id="writing" class="section wrap" aria-labelledby="writing-heading">
-  <div class="section-head">
-    <p class="section-number" aria-hidden="true">01</p>
-    <div>
-      <h2 id="writing-heading">Writing &amp; speaking</h2>
-      <p>Technical insight first: the problems, trade-offs and lessons from running platforms other people build on.</p>
+  <!-- WRITING -->
+  <section id="writing">
+    <div class="sec-head"><span class="no">01</span><h2>Writing &amp; speaking</h2></div>
+    <p class="sec-sub">Start here. The themes I keep coming back to — and writing about —
+      with the occasional detour into a mathematics degree:</p>
+    <div class="tags" aria-label="Themes I write about">
+      <span class="tag">Scheduling</span><span class="tag">Sandboxing for AI</span><span class="tag">Kubernetes networking</span><span class="tag">HPC &amp; Linux</span><span class="tag">Observability</span><span class="tag">AI-assisted engineering</span>
     </div>
-  </div>
-  <ul class="theme-tags" aria-label="Writing themes">
-    <li>Scheduling</li><li>AI sandboxing</li><li>Kubernetes networking</li>
-    <li>HPC / Linux</li><li>Observability</li><li>AI-assisted engineering</li>
-  </ul>
 
-  <article class="featured-card">
-    <p class="card-meta">Talk · CiliumCon Europe 2025, London</p>
-    <h3><a href="https://colocatedeventseu2025.sched.com/event/1u5f8/high-scale-networking-for-ml-workloads-with-cilium-luigi-zhou-g-research">High-Scale Networking for ML Workloads with Cilium</a></h3>
-    <p>How we used Cilium’s eBPF dataplane, network policy and host firewall to network an ML environment of more than 10,000 nodes, across on-prem bare-metal clusters scaling to 1,000 nodes each.</p>
-    <p class="card-links">
-      <a href="https://colocatedeventseu2025.sched.com/event/1u5f8/high-scale-networking-for-ml-workloads-with-cilium-luigi-zhou-g-research">Talk details</a>
-      <a href="https://static.sched.com/hosted_files/colocatedeventseu2025/4d/High-Scale%20Networking%20for%20ML%20Workloads%20with%20Cilium.pdf">Slides (PDF)</a>
-    </p>
-  </article>
-
-  <div class="post-list">
-    {{ range $posts.ByDate.Reverse }}
-    <article class="post-card">
-      <p class="card-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time> · {{ .ReadingTime }} min read</p>
-      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-      <p>{{ .Description | default (.Summary | plainify | truncate 220) }}</p>
-      {{ with .Params.tags }}<ul class="tag-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
-    </article>
-    {{ end }}
-  </div>
-  <p class="section-more"><a href="{{ "archives/" | relURL }}">Browse the archive →</a> · <a href="{{ "index.xml" | relURL }}">Subscribe via RSS</a></p>
-</section>
-
-<section id="work" class="section wrap" aria-labelledby="work-heading">
-  <div class="section-head">
-    <p class="section-number" aria-hidden="true">02</p>
-    <div>
-      <h2 id="work-heading">What I work on</h2>
-      <p>Principal-level platform work: hard distributed-systems problems, operated reliably, explained clearly.</p>
+    <div class="posts">
+      {{ range (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+      <a class="post" href="{{ .RelPermalink }}">
+        <time datetime="{{ .Date.Format "2006-01" }}">{{ .Date.Format "Jan 2006" }}</time>
+        <span><h3>{{ .Title }}</h3>
+        <p>{{ .Description }}</p></span>
+        <span class="arrow">→</span>
+      </a>
+      {{ end }}
     </div>
-  </div>
-  <div class="card-grid">
-    <article class="info-card">
-      <h3>Scheduling for AI workloads</h3>
-      <p>As a Member of Technical Staff on Microsoft AI’s Scheduling team, I work on the systems that decide where AI workloads run — and how they share finite, expensive capacity fairly and efficiently.</p>
-    </article>
-    <article class="info-card">
-      <h3>Sandboxing AI use cases</h3>
-      <p>Experience building sandboxed environments for AI workloads: isolating untrusted or experimental work without giving up the performance and observability production systems need.</p>
-    </article>
-    <article class="info-card">
-      <h3>Kubernetes networking at scale</h3>
-      <p>Previously a Senior Kubernetes Engineer at G-Research, where I worked on Cilium and eBPF networking for ML infrastructure spanning more than 10,000 nodes.</p>
-    </article>
-    <article class="info-card">
-      <h3>AI-assisted engineering</h3>
-      <p>I’m pioneering and exploring new ways of using AI to optimise engineering work and make engineers more productive — treating it as a systems problem, not just a tooling one.</p>
-    </article>
-  </div>
 
-  <article class="case-study" aria-labelledby="case-study-heading">
-    <p class="card-meta">Case study · CiliumCon Europe 2025, London</p>
-    <h3 id="case-study-heading">High-scale networking for ML workloads with Cilium</h3>
-    <div class="tabs" data-tabs>
-      <div class="tab-list" role="tablist" aria-label="Cilium case study sections">
-        <button class="tab" type="button" role="tab" id="tab-context" aria-controls="panel-context" aria-selected="true">Context</button>
-        <button class="tab" type="button" role="tab" id="tab-networking" aria-controls="panel-networking" aria-selected="false" tabindex="-1">Networking</button>
-        <button class="tab" type="button" role="tab" id="tab-scale" aria-controls="panel-scale" aria-selected="false" tabindex="-1">Scale lessons</button>
+    <div class="talk">
+      <div>
+        <span class="k">Speaking · London · 2025</span>
+        <h3>High-Scale Networking for ML Workloads with Cilium</h3>
+        <p>Network policy, host firewall and an eBPF dataplane across 10,000+ bare-metal
+          nodes — and the tuning lessons that only appear at that scale.</p>
       </div>
-      <div class="tab-panel" role="tabpanel" id="panel-context" aria-labelledby="tab-context" tabindex="0">
-        <p>At G-Research, as a Senior Kubernetes Engineer, I worked on the networking for an ML environment of more than 10,000 nodes, built from on-premise, bare-metal clusters scaling to 1,000 nodes each. At that scale the network is not plumbing — it is part of the compute platform, and its behaviour directly shapes how fast ML jobs run.</p>
-      </div>
-      <div class="tab-panel" role="tabpanel" id="panel-networking" aria-labelledby="tab-networking" tabindex="0">
-        <p>We used Cilium as the core network: network policy to enforce strict segmentation of market-sensitive information, host firewall to remove the need for external firewall appliances, and a high-performance eBPF dataplane that directly improves ML job performance.</p>
-      </div>
-      <div class="tab-panel" role="tabpanel" id="panel-scale" aria-labelledby="tab-scale" tabindex="0">
-        <p>The talk covers the sharp edges that only appear at scale: limiting Cilium identity labels to reduce policy-map pressure, tuning conntrack garbage collection, the performance implications of different policies, and using Cilium’s built-in tools to observe and measure large deployments.</p>
-      </div>
+      <a class="btn" href="https://colocatedeventseu2025.sched.com/event/1u5f8/high-scale-networking-for-ml-workloads-with-cilium-luigi-zhou-g-research">View the talk ↗</a>
     </div>
-    <p class="card-links">
-      <a href="https://colocatedeventseu2025.sched.com/event/1u5f8/high-scale-networking-for-ml-workloads-with-cilium-luigi-zhou-g-research">Talk details</a>
-      <a href="https://static.sched.com/hosted_files/colocatedeventseu2025/4d/High-Scale%20Networking%20for%20ML%20Workloads%20with%20Cilium.pdf">Slides (PDF)</a>
-    </p>
-  </article>
-</section>
+  </section>
 
-<section id="leadership" class="section wrap" aria-labelledby="leadership-heading">
-  <div class="section-head">
-    <p class="section-number" aria-hidden="true">03</p>
-    <div>
-      <h2 id="leadership-heading">How I lead</h2>
-      <p>Technical leadership as a multiplier: clearer decisions, calmer incidents, stronger engineers.</p>
-    </div>
-  </div>
-  <div class="card-grid card-grid-3">
-    <article class="info-card">
-      <h3>Mentoring</h3>
-      <p>Helping engineers grow through pairing, design reviews and honest feedback — especially around Kubernetes, Linux and platform thinking.</p>
-    </article>
-    <article class="info-card">
-      <h3>Incident commanding</h3>
-      <p>Leading response when production breaks: clear roles, steady communication, and follow-through on the fixes that stop it happening again.</p>
-    </article>
-    <article class="info-card">
-      <h3>Cross-team delivery</h3>
-      <p>Driving initiatives that span multiple teams, aligning technical direction and trade-offs so features actually ship end to end.</p>
-    </article>
-  </div>
-</section>
+  <!-- SELECTED WORK -->
+  <section id="work">
+    <div class="sec-head"><span class="no">02</span><h2>What I work on</h2></div>
+    <p class="sec-sub">Curious where the ideas come from? This is the day job behind them —
+      the systems I’ve run, the trade-offs they forced, and what I’m exploring now.</p>
 
-<section id="about" class="section wrap about-teaser" aria-labelledby="about-heading">
-  <div class="section-head">
-    <p class="section-number" aria-hidden="true">04</p>
-    <div>
-      <h2 id="about-heading">About me — for the curious</h2>
+    <article class="case">
+      <div class="case-top">
+        <div class="tags"><span class="tag">Cilium</span><span class="tag">eBPF</span><span class="tag">Kubernetes networking</span><span class="tag">Bare metal</span></div>
+        <h3>High-scale networking for ML workloads</h3>
+        <p class="where">G-Research · on-premise, air-gapped private cloud · presented in London, 2025</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Case study views">
+        <button class="tab" role="tab" aria-selected="true" data-panel="p-challenge" id="tab-p-challenge" aria-controls="p-challenge" tabindex="0" type="button">The challenge</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="p-decisions" id="tab-p-decisions" aria-controls="p-decisions" tabindex="-1" type="button">Key decisions</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="p-scale" id="tab-p-scale" aria-controls="p-scale" tabindex="-1" type="button">Operating at scale</button>
+      </div>
+      <div class="panel on" id="p-challenge" role="tabpanel" aria-labelledby="tab-p-challenge" tabindex="0">
+        <p>Machine-learning research runs on <strong>over 10,000 bare-metal nodes</strong>, in clusters of up to
+          1,000 nodes each — on-premise and air-gapped, because the data is market-sensitive.
+          There is no cloud safety net: the network has to be fast enough not to tax ML jobs,
+          strict enough to segment sensitive information, and observable enough to debug
+          when — not if — something behaves strangely at that size.</p>
+        <p>That combination is where textbook Kubernetes networking stops working and
+          engineering judgement starts.</p>
+      </div>
+      <div class="panel" id="p-decisions" role="tabpanel" aria-labelledby="tab-p-decisions" tabindex="0">
+        <ul>
+          <li><b>Cilium as the core network</b> — one system for connectivity, security policy and observability, rather than three bolted together.</li>
+          <li><b>Network policy as the security boundary</b> — strict segmentation protecting market-sensitive information inside the cluster.</li>
+          <li><b>Host firewall instead of appliances</b> — removing the need for external firewall hardware and its operational drag.</li>
+          <li><b>eBPF dataplane for performance</b> — kernel-level packet handling that directly improves ML job performance.</li>
+        </ul>
+      </div>
+      <div class="panel" id="p-scale" role="tabpanel" aria-labelledby="tab-p-scale" tabindex="0">
+        <ul>
+          <li><b>Identity labels, deliberately limited</b> — to keep policy-map pressure under control as policies multiply.</li>
+          <li><b>Conntrack garbage collection, tuned</b> — because connection tracking becomes a first-order problem at this churn rate.</li>
+          <li><b>Policy choices measured, not guessed</b> — the performance implications of different policies, observed with Cilium’s own tooling.</li>
+          <li><b>Lessons shared publicly</b> — what to watch for in large Kubernetes clusters, presented to the community in London.</li>
+        </ul>
+      </div>
+      <div class="case-links">
+        <a href="https://colocatedeventseu2025.sched.com/event/1u5f8/high-scale-networking-for-ml-workloads-with-cilium-luigi-zhou-g-research">Talk listing — London, 2025 ↗</a>
+        <a href="https://static.sched.com/hosted_files/colocatedeventseu2025/4d/High-Scale%20Networking%20for%20ML%20Workloads%20with%20Cilium.pdf">Slides (PDF) ↗</a>
+      </div>
+    </article>
+
+    <div class="work-grid">
+      <article class="work">
+        <span class="k">Resource governance</span>
+        <h3>Fair clusters, by design</h3>
+        <p>Quotas, limits and requests are how a shared cluster stays fair when every team’s
+          workload is “the important one”. I write and think about <b>allocation as a product
+          decision</b>, not a YAML afterthought.</p>
+      </article>
+      <article class="work">
+        <span class="k">Platform automation</span>
+        <h3>Infrastructure as code, end to end</h3>
+        <p>Terraform, Helm and Go/Python tooling — including building
+          <b>Kubernetes the Hard Way with Terraform</b> to understand every layer I later
+          ask others to trust.</p>
+      </article>
+      <article class="work">
+        <span class="k">Now · Microsoft AI</span>
+        <h3>Scheduling &amp; sandboxing for AI</h3>
+        <p>On the Scheduling team, working on how AI workloads get placed, isolated and run
+          safely — including <b>sandboxing for AI use cases</b>, where untrusted code and
+          serious compute have to coexist.</p>
+      </article>
+      <article class="work">
+        <span class="k">Engineering productivity</span>
+        <h3>Pioneering AI-assisted engineering</h3>
+        <p>Exploring new ways of using AI to <b>optimise how engineers work</b> and make teams
+          more productive — then sharing what actually helps, and what’s just noise.</p>
+      </article>
     </div>
-  </div>
-  <div class="about-grid">
-    <img src="https://images.chesscomfiles.com/uploads/v1/user/56007452.975b2c9e.200x200o.e78ff57c6b32.jpg" alt="Portrait of Luigi Zhou" width="200" height="200" loading="lazy">
-    <div>
-      <p>I’m Luigi, based in London. I’ve worked with Kubernetes since 2018, across HPC, Linux and observability, and I write Go and Python whenever I get the chance.</p>
-      <p>Outside work I’m studying Mathematics and Statistics with the Open University, and I keep active with cycling, running and the gym. The rest of the time it’s film, videogames and family.</p>
-      <p class="card-links">
-        <a href="{{ "about/" | relURL }}">More about me</a>
-        <a href="https://www.linkedin.com/in/luigizhou/">LinkedIn</a>
-        <a href="https://github.com/luigizhou">GitHub</a>
-      </p>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section id="leadership">
+    <div class="sec-head"><span class="no">03</span><h2>How I lead</h2></div>
+    <p class="sec-sub">The work is never just the systems. For me it also means mentoring
+      other engineers, commanding incidents, and leading cross-team initiatives that
+      ship features no single team could deliver alone.</p>
+    <div class="principles">
+      <div class="principle">
+        <span class="n">/ 01</span>
+        <h3>Mentoring engineers up a level</h3>
+        <p>Helping engineers grow into bigger scope — design reviews, career conversations,
+          and feedback that’s kind because it’s specific.</p>
+      </div>
+      <div class="principle">
+        <span class="n">/ 02</span>
+        <h3>Commanding incidents, calmly</h3>
+        <p>When production is on fire, someone has to hold the whole picture: triage,
+          communication, and decisions under uncertainty — then make sure the lessons
+          stick.</p>
+      </div>
+      <div class="principle">
+        <span class="n">/ 03</span>
+        <h3>Delivering across team boundaries</h3>
+        <p>Leading cross-team initiatives where the feature only exists if multiple teams
+          move together — aligning roadmaps, interfaces and incentives, not just code.</p>
+      </div>
+      <div class="principle">
+        <span class="n">/ 04</span>
+        <h3>Write it down, share it widely</h3>
+        <p>Trade-offs argued in the open and lessons shared beyond the team — in design
+          docs, in talks, and on this site, including what I’m learning about AI-assisted
+          engineering. That’s how one engineer’s judgement becomes an organisation’s.</p>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head"><span class="no">04</span><h2>About me</h2></div>
+    <p class="sec-sub">For the curious — the slightly longer version of who’s writing this.</p>
+    <div class="about-grid">
+      <div>
+        <p>Hey, I’m Luigi. I’m an HPC and platform engineer who has spent over a decade
+          working where <strong>high-performance computing meets Kubernetes</strong> — Linux,
+          observability, and the infrastructure that lets researchers and ML engineers
+          stop thinking about infrastructure.</p>
+        <p>I write Go and Python whenever I get the chance, and I started writing here to
+          share what I learn along the way, from Kubernetes internals to HPC workload
+          management. The last few years were intense; I took a proper break, reset, and
+          came back energised — now a <strong>Member of Technical Staff on the Scheduling team at Microsoft AI</strong>, working on scheduling and sandboxing for AI workloads, and writing again.</p>
+        <p>Outside work I keep fairly active — cycling, running, the gym — and I’m working
+          towards a <strong>bachelor’s degree in Mathematics and Statistics with the Open University</strong>, something I’d wanted to
+          do for years. Otherwise: a good film, a videogame, and time with my family.</p>
+      </div>
+      <div class="facts-wrap"><img class="avatar" src="https://images.chesscomfiles.com/uploads/v1/user/56007452.975b2c9e.200x200o.e78ff57c6b32.jpg" alt="Portrait of Luigi Zhou" width="200" height="200" loading="lazy"><dl class="facts">
+        <div><dt>Role</dt><dd>Member of Technical Staff</dd></div>
+        <div><dt>Team</dt><dd>Scheduling · Microsoft AI</dd></div>
+        <div><dt>Focus</dt><dd>HPC · ML platforms · AI sandboxing</dd></div>
+        <div><dt>Core stack</dt><dd>Kubernetes · Cilium · Linux</dd></div>
+        <div><dt>Languages</dt><dd>Go · Python</dd></div>
+        <div><dt>Certification</dt><dd>CKA</dd></div>
+        <div><dt>Studying</dt><dd>BSc Mathematics</dd></div>
+        <div><dt>Based</dt><dd>London</dd></div>
+      </dl></div>
+    </div>
+
+    <div class="contact" id="contact">
+      <h2>Comparing notes on scheduling, sandboxing, or Kubernetes at scale?</h2>
+      <p>If something here sparks a thought — a disagreement, a war story, a better
+        way of doing it — I’m always up for hearing it.</p>
+      <div class="ctas" style="margin-top:0">
+        <a class="btn" href="https://www.linkedin.com/in/luigizhou/">Connect on LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/luigizhou">GitHub</a>
+        <a class="btn ghost" href="{{ "archives/" | relURL }}">All writing</a>
+      </div>
+    </div>
+  </section>
+
+
+</div>
 {{ end }}
