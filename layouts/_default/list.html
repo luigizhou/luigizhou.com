@@ -1,0 +1,18 @@
+{{ define "main" }}
+<section class="wrap prose-page">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+  </header>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  <div class="post-list">
+    {{ range .Pages.ByDate.Reverse }}
+    <article class="post-card">
+      {{ if .Date }}<p class="card-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ if eq .Section "posts" }} · {{ .ReadingTime }} min read{{ end }}</p>{{ end }}
+      <h2 class="list-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

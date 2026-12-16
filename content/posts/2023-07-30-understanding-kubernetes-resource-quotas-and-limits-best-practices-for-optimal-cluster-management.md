@@ -1,9 +1,8 @@
 ---
 title: "Understanding Kubernetes Resource Quotas and Limits: Best Practices for Optimal Cluster Management"
-description: ""
+description: "How Kubernetes resource quotas and limits keep shared clusters stable, fair and efficiently utilised."
 date: 2023-07-30T16:56:56.499Z
-preview: ""
-tags: []
+tags: [kubernetes, resource-management, multi-tenancy]
 categories: 
 - kubernetes
 - tech

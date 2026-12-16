@@ -1,8 +1,9 @@
 ---
+description: "Why I dropped Helm in the Tiller era — and what its security and declarative-manifest problems taught me about Kubernetes tooling."
 date: "2020-02-12"
 title: "Helm Charts V3"
 slug: "helm-charts-attempt"
-tags: []
+tags: [kubernetes, helm]
 categories: [tech, kubernetes, helm]
 comments: false
 ---
